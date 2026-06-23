@@ -1,0 +1,13 @@
+[package]
+name = "ddcutil-bindings"
+description = "Bindings to the (lib)ddcutil library"
+version = "0.1.0"
+license = "Unlicense OR MIT"
+repository = "https://github.com/koenw/ddcutil-bindings"
+categories = ["external-ffi-bindings", "hardware-support"]
+edition = "2024"
+
+[dependencies]
+
+[build-dependencies]
+bindgen = "0.72"
