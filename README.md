@@ -2,6 +2,8 @@
 
 Rust bindings to the [(lib)ddcutil](https://www.ddcutil.com/) library.
 
+![docs](https://img.shields.io/docsrs/:crate/:version)
+
 
 ## Build dependencies
 
