@@ -1,18 +1,23 @@
-{ pkgs, lib, naersk, name }:
-let
+{
+  pkgs,
+  lib,
+  naersk,
+  name,
+}: let
   naersk' = pkgs.callPackage naersk {};
-in naersk'.buildPackage {
-  src = ./.;
-  nativeBuildInputs = with pkgs; [
-    stdenv.cc
-    pkg-config
-  ];
-  buildInputs = with pkgs; [
-    libclang.lib
-  ];
-  doCheck = false;
-  LIBCLANG_PATH="${pkgs.llvmPackages.libclang.lib}/lib";
-  preBuild = with pkgs; ''
+in
+  naersk'.buildPackage {
+    src = ./.;
+    nativeBuildInputs = with pkgs; [
+      stdenv.cc
+      pkg-config
+    ];
+    buildInputs = with pkgs; [
+      libclang.lib
+    ];
+    doCheck = false;
+    LIBCLANG_PATH = "${pkgs.llvmPackages.libclang.lib}/lib";
+    preBuild = with pkgs; ''
       # From: https://github.com/NixOS/nixpkgs/blob/1fab95f5190d087e66a3502481e34e15d62090aa/pkgs/applications/networking/browsers/firefox/common.nix#L247-L253
       # Set C flags for Rust's bindgen program. Unlike ordinary C
       # compilation, bindgen does not invoke $CC directly. Instead it
@@ -26,9 +31,9 @@ in naersk'.buildPackage {
         ${lib.optionalString stdenv.cc.isGNU "-isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc} -isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc}/${stdenv.hostPlatform.config} -idirafter ${stdenv.cc.cc}/lib/gcc/${stdenv.hostPlatform.config}/${lib.getVersion stdenv.cc.cc}/include"} \
         -I${libc.dev}/include \
       "
-  '';
-  fixupPhase = with pkgs; ''
-    cargo doc
-    cp -r ''${CARGO_TARGET_DIR:-target}/doc $out/
-  '';
-}
+    '';
+    fixupPhase = with pkgs; ''
+      cargo doc
+      cp -r ''${CARGO_TARGET_DIR:-target}/doc $out/
+    '';
+  }
