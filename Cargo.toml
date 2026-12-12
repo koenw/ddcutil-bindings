@@ -6,6 +6,7 @@ license = "Unlicense OR MIT"
 repository = "https://github.com/koenw/ddcutil-bindings"
 categories = ["external-ffi-bindings", "hardware-support"]
 edition = "2024"
+keywords = ["ddcutil", "ddc", "vcp"]
 
 [dependencies]
 
