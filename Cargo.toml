@@ -1,7 +1,7 @@
 [package]
 name = "ddcutil-bindings"
 description = "Bindings to the (lib)ddcutil library"
-version = "0.1.0"
+version = "0.1.1"
 license = "Unlicense OR MIT"
 repository = "https://github.com/koenw/ddcutil-bindings"
 categories = ["external-ffi-bindings", "hardware-support"]
